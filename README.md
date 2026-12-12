@@ -302,7 +302,7 @@ Las figuras se encuentran en la carpeta [figuras/](figuras/).
 
 ![Emisiones](figuras/07_emisiones_MP.png)
 
-La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el codigo. En la Figura 4, el caso base de una pieza de 10 cm sobre rejilla alcanza el 25 % en 193,1 días. La superficie se seca mucho mas rapido que el centro. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. Por otro lado, la Figura 6 muestra distintops escenarios y como cambian los resultados. Por ultimo, la Figura 7 muestra que quemar leña seca al 25% en vez de humeda ahorra mucha leña por hogar al año, y reduce las emisiones de $\text{MP}_{2,5}$.
+La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. En la Figura 4, el caso base de una pieza de 10 cm sobre rejilla alcanza el 25 % en 193,1 días. La superficie se seca mucho más rápido que el centro. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. Por otro lado, la Figura 6 muestra distintos escenarios y como cambian los resultados. Por ultimo, la Figura 7 muestra que quemar leña seca al 25% en vez de húmeda ahorra mucha leña por hogar al año, y reduce las emisiones de $\text{MP}_{2,5}$.
 
 
 ---
