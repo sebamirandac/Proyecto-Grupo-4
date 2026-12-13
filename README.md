@@ -59,11 +59,23 @@ $$
 
 ### 2.4 Condiciones inicial y de borde
 
-| Condición | Ecuación | Significado |
-|---|---|---|
-| Inicial ($t = 0$) | $X(x,0) = X_0$ | La pieza parte con humedad uniforme |
-| Centro ($x = 0$) | $\left.\dfrac{\partial X}{\partial x}\right\vert|_{x=0} = 0$ | Simetría |
-| Superficie ($x = L$) | $-\rho_s D_{\text{eff}}\left.\dfrac{\partial X}{\partial x}\right\vert|_{x=L} = k_\rho\left(\rho_{v,i} - \rho_{v,\infty}\right)$ | El agua que llega por difusión sale por convección |
+- **Inicial** ($t = 0$): la pieza parte con humedad uniforme.
+
+$$
+X(x,0) = X_0
+$$
+
+- **Centro** ($x = 0$), por simetría:
+
+$$
+\left.\frac{\partial X}{\partial x}\right|_{x=0} = 0
+$$
+
+- **Superficie** ($x = L$): el agua que llega por difusión sale por convección.
+
+$$
+-\rho_s D_{\text{eff}}\left.\frac{\partial X}{\partial x}\right|_{x=L} = k_\rho\left(\rho_{v,i} - \rho_{v,\infty}\right)
+$$
 
 
 ### 2.5 Relaciones necesarias
@@ -202,7 +214,7 @@ En el modelo completo con condición de borde convectiva se verificó el balance
 
 Para asegurar que la solución no dependa de la resolución de la malla, se simuló el caso base con $N$ = 5, 10, 20, 40 y 60 nodos, comparando el tiempo necesario para alcanzar el límite legal (t<sub>25%</sub>) y tomando $N = 60$ como referencia. Además, se verificó la sensibilidad temporal reduciendo $\text{Fo}_c$ a la mitad (0,2 versus 0,4 iniciales) para $N = 20$.
 
-| Nodos (N) | Δx (mm) | $t_{25\%}$ (días) | Error relativo vs. N = 60 (%) |
+| Nodos (N) | Δx (mm) | t<sub>25%</sub> (días) | Error relativo vs. N = 60 (%) |
 |---|---|---|---|
 | 5 | 12,50 | 194,76 | 0,857 |
 | 10 | 5,56 | 193,45 | 0,181 |
