@@ -225,10 +225,10 @@ $$
 X(x,t) = X_{\text{eq}} + (X_0 - X_{\text{eq}})\,\text{erf}\left(\frac{L - x}{\sqrt{4D_{\text{eff}}\,t}}\right)
 $$
 
-Esta expresión es válida mientras $4\sqrt{D_{\text{eff}}\,t} < L$, lo que para el caso base es $t < 13{,}91$ días. Los perfiles numéricos y analíticos en los días 1, 4, 8 y 12 se superponen con un error cuadrático medio máximo de $\text{RMSE}_{\text{máx}} = 0{,}00201$ kg/kg (menor al 0,2 % del rango de humedad), validando la correcta implementación del solver difusivo (`figuras/02_validacion_analitica.png`).
+Esta expresión es válida mientras $4\sqrt{D_{\text{eff}}\,t} < L$, lo que para el caso base es $t < 13{,}91$ días. Los perfiles numéricos y analíticos en los días 1, 4, 8 y 12 se superponen con un error cuadrático medio máximo de $\text{RMSE}_{\text{máx}} = 0{,}00201$ kg/kg (menor al 0,2 % del rango de humedad), validando la correcta implementación del solver difusivo ([Figura 2](figuras/02_validacion_analitica.png)).
 ### 5.2 Conservación de masa
 
-En el modelo completo con condición de borde convectiva se verificó el balance macroscópico de masa: la masa de agua perdida por la media pieza de leña por unidad de área, $m_{\text{sólido}}(t) = \rho_s L\,(X_0 - \bar{X}(t))$, debe coincidir con la integral temporal del flujo convectivo en la superficie, $m_{\text{evap}}(t) = \int_0^t n_x\big|_{x=L}\,\mathrm{d}\tau$, aproximada mediante la regla del trapecio. Se evaporan 26,99 kg/m² por cada cara expuesta, con un error máximo de solo 1,24 % entre ambas curvas. Esta discrepancia aparece al inicio del secado al discretizar la condición superficial sin incluir el almacenamiento en la semicelda del borde ($\Delta x/2$), y por lo tanto confirma la conservación de masa del modelo (`figuras/05_balance_masa.png`).
+En el modelo completo con condición de borde convectiva se verificó el balance macroscópico de masa: la masa de agua perdida por la media pieza de leña por unidad de área, $m_{\text{sólido}}(t) = \rho_s L\,(X_0 - \bar{X}(t))$, debe coincidir con la integral temporal del flujo convectivo en la superficie, $m_{\text{evap}}(t) = \int_0^t n_x\big|_{x=L}\,\mathrm{d}\tau$, aproximada mediante la regla del trapecio. Se evaporan 26,99 kg/m² por cada cara expuesta, con un error máximo de solo 1,24 % entre ambas curvas. Esta discrepancia aparece al inicio del secado al discretizar la condición superficial sin incluir el almacenamiento en la semicelda del borde ($\Delta x/2$), y por lo tanto confirma la conservación de masa del modelo ([Figura 5](figuras/05_balance_masa.png))).
 
 ### 5.3 Independencia de grilla
 
@@ -250,15 +250,24 @@ A partir de $N = 20$ ($\Delta x = 2{,}63$ mm, $\Delta t \approx 5{,}9$ h) el tie
 
 ### 6.1 Requisitos
 
-- **Python** ≥ 3.9 <!-- TODO: poner la versión exacta con la que se probó (python --version) -->
+- **Python** ≥ 3.9 
 - Librerías: `numpy`, `scipy`, `matplotlib`
 - Jupyter Notebook o JupyterLab (o VS Code con la extensión de Jupyter)
+
+Para instalar las librerías:
+
+```bash
+pip install numpy 
+pip install scipy
+pip install matplotlib
+pip install jupyter
+```
 
 ### 6.2 Ejecución
 
 1. Descargar el repositorio.
 2. Abrir `CodigoProyecto.ipynb` en Jupyter.
-3. Correr todas las celdas en orde (*Run All*).
+3. Correr todas las celdas en orden (*Run All*).
 4. Las figuras se guardan solas en la carpeta `figuras/`.
 
 
@@ -267,9 +276,11 @@ A partir de $N = 20$ ($\Delta x = 2{,}63$ mm, $\Delta t \approx 5{,}9$ h) el tie
 
 | Función | Qué hace |
 |---|---|
+| `densidad_vapor_saturado(T)` | Entrega $\rho_{v,\text{sat}}$ |
 | `simular(N, L_sim, T_sim, phi_sim, v_sim, D_sim, cb_sup, dias_max, guardar_dias, Fo_c)` | Resuelve el modelo y entrega valores esenciales |
 | `humedad_equilibrio(T, h)` | Isoterma: $X_{\text{eq}}(T, \varphi)$ |
 | `vapor_superficie(Xs, T, rho_sat)` | Entrega $\rho_{v,i}$ |
+| `construir_matriz_A(N, dx, D_sim)` | Construye la matriz tridiagonal $\mathbf{A}$ |
 | `coeficiente_convectivo(v, T, Lc)` | Entrega $k_\rho$, Re y Sc |
 | `difusividad_T(T_sim)` | Corrige $D_{\text{eff}}$ con la temperatura |
 | `dias_hasta_legal(tiempo, X_media)` | Primer día con $\bar{X} \le 0{,}25$ |
@@ -335,6 +346,10 @@ Las figuras se encuentran en la carpeta [figuras/](figuras/).
 ![Emisiones](figuras/07_emisiones_MP.png)
 
 La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. En la Figura 4, el caso base de una pieza de 10 cm sobre rejilla alcanza el 25 % en 193,1 días. La superficie se seca mucho más rápido que el centro. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. Por otro lado, la Figura 6 muestra distintos escenarios y como cambian los resultados. Por ultimo, la Figura 7 muestra que quemar leña seca al 25% en vez de húmeda ahorra mucha leña por hogar al año, y reduce las emisiones de $\text{MP}_{2,5}$.
+
+---
+## 8. Limitaciones
+
 
 
 ---
