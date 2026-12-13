@@ -22,7 +22,7 @@
 
 ## 1. Descripción general del proyecto
 
-En Chile, el Ministerio de Energía [1] afirma que entre las regiones de O’Higgins y Aysén, un 74 % de los hogares usa leña para calefacción o cocina, y el sector residencial es cerca de un 98% del consumo nacional de la leña [2]. Su combustión es la principal fuente de material particulado (MP). Quemar leña húmeda empeora este problema, porque parte de la energía se gasta en evaporar agua, lo que enfría la llama y produce una combustión incompleta, generando más emisiones de MP [3]. Es por esto que la Ley N° 21.499 de Biocombustibles Sólidos y la norma NCh 2907 piden que solamente se comercialice leña con humedad $\leq$ 25 % en base seca [4, 5]. Sin embargo, la leña recién cortada puede llegar a un nivel de 130 % en base seca para *Eucalyptus nitens* [6], y el secado natural es un proceso que tarda entre 6 meses y más de un año [7], generando escasez de leña seca en inviernos. 
+En Chile, el Ministerio de Energía [1] afirma que entre las regiones de O’Higgins y Aysén, un 74 % de los hogares usa leña para calefacción o cocina, y el sector residencial es cerca de un 98% del consumo nacional de la leña [2]. Su combustión es la principal fuente de material particulado (MP). Quemar leña húmeda empeora este problema, porque parte de la energía se gasta en evaporar agua, lo que enfría la llama y produce una combustión incompleta, generando más emisiones de MP [3]. Es por esto que la Ley N° 21.499 de Biocombustibles Sólidos y la norma NCh 2907 piden que solamente se comercialice leña con humedad $\leq$ 25 % en base seca [4, 5]. Sin embargo, la leña recién cortada puede llegar a un nivel de 130 % en base seca para *Eucalyptus nitens* [6], y el secado natural es un proceso que tarda entre 6 meses y más de un año [7], generando escasez de leña seca en invierno. 
 
 Este proyecto se enfoca en Temuco y Padre Las Casas (región de La Araucanía), donde la combustión residencial de leña genera el 91 % de las emisiones de MP₂,₅ [8]. Otro problema con esta zona, son las características climáticas, que enlentecen el secado natural. Para esto, se modela como un problema de **transferencia de masa**, de difusión de agua dentro de la madera con una difusividad efectiva, acoplada a la evaporación por convección a través de la curva de equilibrio madera-aire. Este problema se vincula con la sustentabilidad  con la calidad del aire, la salud de la población y el uso eficiente de un recurso forestal limitado.
 
@@ -49,6 +49,7 @@ La variable del modelo es la humedad en base seca, $X$ [kg agua / kg madera seca
 5. Debido a las propiedades de la madera, se usará una difusión efectiva $D_{\text{eff}}$.
 6. La pieza de madera es de temperatura uniforme. La temperatura del espesor se iguala mucho más rápido que la humedad.
 7. Las piezas de madera son simétricas respecto al plano $x = 0$.
+
 ### 2.3 Ecuación gobernante
 
 Un balance de agua en una lámina de espesor $\Delta x$, con el flux de Fick $n_x = -\rho_s D_{\text{eff}}\,\partial X/\partial x$:
@@ -109,10 +110,10 @@ $$
 
 donde, con $T$ en °C, la viscosidad cinemática del aire es $\nu = 1{,}32\times10^{-5} + 9\times10^{-8}\,T$ [m²/s] y la difusividad del vapor de agua en el aire es $\mathcal{D}_{AB} = 2{,}6\times10^{-5}\left(\frac{T+273{,}15}{298{,}15}\right)^{1{,}75}$ [m²/s].
 
-**Dependencia de $D_{\text{eff}}$ con la temperatura** :
+**Dependencia de $D_{\text{eff}}$ con la temperatura**:
 
 $$
-D_{\text{eff}}(T) = D_{\text{ref}}\exp\!\left[-\frac{E_a}{R}\left(\frac{1}{T_K} - \frac{1}{T_{\text{ref},K}}\right)\right]
+D_{\text{eff}}(T) = D_{\text{ref}}\exp\left[-\frac{E_a}{R}\left(\frac{1}{T_K} - \frac{1}{T_{\text{ref},K}}\right)\right]
 $$
 
 ### 2.6 Parámetros del caso base
@@ -151,7 +152,7 @@ Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina 
 
 ![Esquema del sistema](figuras/00_esquema.png)
 
-*Figura 1. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($T_\infty$, $\varphi_\infty$, $v_\infty$).*
+*Figura 0. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($T_\infty$, $\varphi_\infty$, $v_\infty$).*
 
 ---
 
@@ -159,9 +160,9 @@ Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina 
 
 ### 4.1 Elección del método
 
-La ecuación gobernante mencionada previamente (ver [sección 2.3](#23-ecuación-gobernante)), con las condiciones mencionadas constituyen un problema de valores iniciales y de contorno 1-D transiente con una condición de borde superficial no lineal. Para resolverlo en Python, se implemento el método explícito  **diferencias finitas explícitas FTCS** (*Forward Time, Centered Space*), vistas en el Módulo 4 del MOOC del curso. 
+La ecuación gobernante mencionada previamente (ver [sección 2.3](#23-ecuación-gobernante)), con las condiciones mencionadas constituyen un problema de valores iniciales y de contorno 1-D transiente con una condición de borde superficial no lineal. Para resolverlo en Python, se implementó el método explícito  **diferencias finitas explícitas FTCS** (*Forward Time, Centered Space*), visto en el Módulo 4 del MOOC del curso. 
 
-Al ser un método explícito, se actualiza por separado el nodo de la superficie en cada paso del tiempo, facilitando la solucion de la condición de borde no lineal (ver [sección 4.3](#43-condición-de-borde-no-lineal-en-la-superficie)).
+Al ser un método explícito, se actualiza por separado el nodo de la superficie en cada paso del tiempo, facilitando la solución de la condición de borde no lineal (ver [sección 4.3](#43-condición-de-borde-no-lineal-en-la-superficie)).
 
 
 ### 4.2 Discretización
@@ -226,9 +227,10 @@ X(x,t) = X_{\text{eq}} + (X_0 - X_{\text{eq}})\,\text{erf}\left(\frac{L - x}{\sq
 $$
 
 Esta expresión es válida mientras $4\sqrt{D_{\text{eff}}\,t} < L$, lo que para el caso base es $t < 13{,}91$ días. Los perfiles numéricos y analíticos en los días 1, 4, 8 y 12 se superponen con un error cuadrático medio máximo de $\text{RMSE}_{\text{máx}} = 0{,}00201$ kg/kg (menor al 0,2 % del rango de humedad), validando la correcta implementación del solver difusivo ([Figura 2](figuras/02_validacion_analitica.png)).
+
 ### 5.2 Conservación de masa
 
-En el modelo completo con condición de borde convectiva se verificó el balance macroscópico de masa: la masa de agua perdida por la media pieza de leña por unidad de área, $m_{\text{sólido}}(t) = \rho_s L\,(X_0 - \bar{X}(t))$, debe coincidir con la integral temporal del flujo convectivo en la superficie, $m_{\text{evap}}(t) = \int_0^t n_x\big|_{x=L}\,\mathrm{d}\tau$, aproximada mediante la regla del trapecio. Se evaporan 26,99 kg/m² por cada cara expuesta, con un error máximo de solo 1,24 % entre ambas curvas. Esta discrepancia aparece al inicio del secado al discretizar la condición superficial sin incluir el almacenamiento en la semicelda del borde ($\Delta x/2$), y por lo tanto confirma la conservación de masa del modelo ([Figura 5](figuras/05_balance_masa.png))).
+En el modelo completo con condición de borde convectiva se verificó el balance macroscópico de masa: la masa de agua perdida por la media pieza de leña por unidad de área, $m_{\text{sólido}}(t) = \rho_s L\,(X_0 - \bar{X}(t))$, debe coincidir con la integral temporal del flujo convectivo en la superficie, $m_{\text{evap}}(t) = \int_0^t n_x\big|_{x=L}\,\mathrm{d}\tau$, aproximada mediante la regla del trapecio. Se evaporan 26,99 kg/m² por cada cara expuesta, con un error máximo de solo 1,24 % entre ambas curvas. Esta discrepancia aparece al inicio del secado al discretizar la condición superficial sin incluir el almacenamiento en la semicelda del borde ($\Delta x/2$), y por lo tanto confirma la conservación de masa del modelo ([Figura 5](figuras/05_balance_masa.png)).
 
 ### 5.3 Independencia de grilla
 
@@ -250,7 +252,7 @@ A partir de $N = 20$ ($\Delta x = 2{,}63$ mm, $\Delta t \approx 5{,}9$ h) el tie
 
 ### 6.1 Requisitos
 
-- **Python** ≥ 3.9 
+- **Python** ≥ 3.9 (probado con **Python 3.14.4**)
 - Librerías: `numpy`, `scipy`, `matplotlib`
 - Jupyter Notebook o JupyterLab (o VS Code con la extensión de Jupyter)
 
@@ -345,16 +347,14 @@ Las figuras se encuentran en la carpeta [figuras/](figuras/).
 
 ![Emisiones](figuras/07_emisiones_MP.png)
 
-La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. En la Figura 4, el caso base de una pieza de 10 cm sobre rejilla alcanza el 25 % en 193,1 días. La superficie se seca mucho más rápido que el centro. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. Por otro lado, la Figura 6 muestra distintos escenarios y como cambian los resultados. Por ultimo, la Figura 7 muestra que quemar leña seca al 25% en vez de húmeda ahorra mucha leña por hogar al año, y reduce las emisiones de $\text{MP}_{2,5}$.
-
-La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. El resultado no cambia desde N = 20 nodos, y la solucion coincide con la analítica. En la Figura 4, el caso base de una pieza de 10 cm sobre una rejilla alcanza el 25 % en 193,1 dias (6,3 meses aproximadamente), lo que calza con el rango reportado por el Ministerio de Energía [7]. La superficie baja rapidamente hacia $X_{\text{eq}}$, mientras el centro sigue húmedo por meses, confirmando que el proceso está controlado por la difusión interna. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. En la Figura 6, se muestra que el tiempo de secado escala con $L^2/D_{\text{eff}}$: dejar la leña en el suelo lo cuadruplica (770,5 días), el invierno alarga el secado a 345,6 días, un secador pasivo logra que la leña se seque en 82,9 días y partir las piezas de leña a 6 cm lo baja a 69,9 días. Por último, la Figura 7 muestra que quemar leña seca al 25 % en vez de húmeda al 60 % reduce el consumo de 4229 a 3146 kg/año y diminuyen entre 61 % y 67 % las emisiones anuales de MP₂,₅. Por esto, el uso de rejilla, piezas delgadas y secadores pasivos son medidas utiles y positivas para mejorar la calidad del aire en el sur.
+La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. El resultado no cambia desde N = 20 nodos, y la solución coincide con la analítica. En la Figura 4, el caso base de una pieza de 10 cm sobre una rejilla alcanza el 25 % en 193,1 días (6,3 meses aproximadamente), lo que calza con el rango reportado por el Ministerio de Energía [7]. La superficie baja rápidamente hacia $X_{\text{eq}}$, mientras el centro sigue húmedo por meses, confirmando que el proceso está controlado por la difusión interna. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. En la Figura 6, se muestra que el tiempo de secado escala con $L^2/D_{\text{eff}}$: dejar la leña en el suelo lo cuadruplica (770,5 días), el invierno alarga el secado a 345,6 días, un secador pasivo logra que la leña se seque en 82,9 días y partir las piezas de leña a 6 cm lo baja a 69,9 días. Por último, la Figura 7 muestra que quemar leña seca al 25 % en vez de húmeda al 60 % reduce el consumo de 4229 a 3146 kg/año y disminuye entre 61 % y 67 % las emisiones anuales de MP₂,₅. Por esto, el uso de rejilla, piezas delgadas y secadores pasivos son medidas útiles y positivas para mejorar la calidad del aire en el sur.
 
 ---
 ## 8. Limitaciones
 Si bien el modelo reproduce órdenes de magnitud coherentes con la literatura, presenta limitaciones que nacen principalmente de sus supuestos:
 
 1. La difusividad efectiva $D_{\text{eff}}$ se asume independiente del contenido de humedad, cuando en realidad los mecanismos de transporte difieren por sobre y por debajo del punto de saturación de fibras ($X_{\text{fsp}}$).
-2. Se utilizan condiciones climáticas constantes por escenario, omitiendo ciclos día y noche, cambios estacionales y fenómenos como la lluvia (que podrían re-humedecerían la pieza).
+2. Se utilizan condiciones climáticas constantes por escenario, omitiendo ciclos día y noche, cambios estacionales y fenómenos como la lluvia (que podrían re-humedecer la pieza).
 3. La geometría 1-D ignora la difusión longitudinal por los extremos de la pieza.
 4. El supuesto isotérmico desprecia el enfriamiento evaporativo inicial en la superficie.
 
@@ -365,6 +365,7 @@ Como extensiones futuras se propone incorporar una difusividad dependiente de hu
 ## 9. Declaración de uso de IA
 
 Durante la elaboración de este proyecto se utilizaron herramientas de inteligencia artificial como Claude para apoyo en la redacción de código para el esquema físico (a partir de un bosquejo hecho a mano), y Antigravity en la estructuración de comentarios del notebook de Python, en la verificación del formato bibliográfico y en la revisión de claridad de redacción. Toda la redacción, formulación física, selección de parámetros, ejecución numérica, validación y análisis de resultados fue hecha, revisada, comprendida y verificada por las y los integrantes del grupo, quienes asumen total responsabilidad de lo entregado.
+
 ---
 
 ## 10. Referencias
