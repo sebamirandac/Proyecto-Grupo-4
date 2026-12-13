@@ -83,7 +83,7 @@ $$
 **Concentración de vapor** (gas ideal y ecuación de Magnus, $T$ en °C):
 
 $$
-\rho_{v,i} = \varphi_i\,\rho_{v,\text{sat}}(T), \qquad \rho_{v,\infty} = \varphi_\infty\,\rho_{v,\text{sat}}(T), \qquad \rho_{v,\text{sat}} = \frac{p_{\text{sat}}\,M_w}{R\,(T+273{,}15)}, \qquad p_{\text{sat}} = 611\exp\!\left(\frac{17{,}27\,T}{T+237{,}3}\right)\ [\text{Pa}]
+\rho_{v,i} = \varphi_i\,\rho_{v,\text{sat}}(T), \qquad \rho_{v,\infty} = \varphi_\infty\,\rho_{v,\text{sat}}(T), \qquad \rho_{v,\text{sat}} = \frac{p_{\text{sat}}\,M_w}{R\,(T+273{,}15)}, \qquad p_{\text{sat}} = 611\exp\left(\frac{17{,}27\,T}{T+237{,}3}\right)\ [\text{Pa}]
 $$
 
 **Curva de equilibrio** [10]. Relaciona la humedad de la madera con la humedad relativa del aire en equilibrio con ella:
@@ -222,7 +222,7 @@ En cada iteración se calcula además la humedad promedio espacial $\bar{X}(t)$ 
 Para verificar que el algoritmo FTCS resuelve correctamente la ecuación de difusión, se comparó la solución numérica con la solución analítica semi-infinita para tiempos cortos en el caso límite de superficie fija en equilibrio ($X(L,t) = X_{\text{eq}}$, condición de Dirichlet):
 
 $$
-X(x,t) = X_{\text{eq}} + (X_0 - X_{\text{eq}})\,\text{erf}\!\left(\frac{L - x}{\sqrt{4D_{\text{eff}}\,t}}\right)
+X(x,t) = X_{\text{eq}} + (X_0 - X_{\text{eq}})\,\text{erf}\left(\frac{L - x}{\sqrt{4D_{\text{eff}}\,t}}\right)
 $$
 
 Esta expresión es válida mientras $4\sqrt{D_{\text{eff}}\,t} < L$, lo que para el caso base es $t < 13{,}91$ días. Los perfiles numéricos y analíticos en los días 1, 4, 8 y 12 se superponen con un error cuadrático medio máximo de $\text{RMSE}_{\text{máx}} = 0{,}00201$ kg/kg (menor al 0,2 % del rango de humedad), validando la correcta implementación del solver difusivo (`figuras/02_validacion_analitica.png`).
