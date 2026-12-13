@@ -22,9 +22,9 @@
 
 ## 1. Descripción general del proyecto
 
-En Chile, el Ministerio de Energía [1] afirma que entre las regiones de O’Higgins y Aysén, un 74 % de los hogares usa leña para calefacción o cocina. Su combustión es la principal fuente de material particulado (MP). Quemar leña húmeda empeora este problema, porque parte de la energía se gasta en evaporar agua, lo que enfría la llama y produce una combustión incompleta, generando más emisiones de MP [4]. Es por esto que la Ley N° 21.499 de Biocombustibles Sólidos y la norma NCh 2907 piden que solamente se comercialice leña con humedad $\leq$ 25 % en base seca [5, 6]. Sin embargo, la leña recién cortada puede llegar a un nivel de 130 % en base seca para *Eucalyptus nitens* [7], y el secado natural es un proceso que tarda entre 6 meses y más de un año [8], generando escasez de leña seca en inviernos. 
+En Chile, el Ministerio de Energía [1] afirma que entre las regiones de O’Higgins y Aysén, un 74 % de los hogares usa leña para calefacción o cocina, y el sector residencial es cerca de un 98% del consumo nacional de la leña [2]. Su combustión es la principal fuente de material particulado (MP). Quemar leña húmeda empeora este problema, porque parte de la energía se gasta en evaporar agua, lo que enfría la llama y produce una combustión incompleta, generando más emisiones de MP [3]. Es por esto que la Ley N° 21.499 de Biocombustibles Sólidos y la norma NCh 2907 piden que solamente se comercialice leña con humedad $\leq$ 25 % en base seca [4, 5]. Sin embargo, la leña recién cortada puede llegar a un nivel de 130 % en base seca para *Eucalyptus nitens* [6], y el secado natural es un proceso que tarda entre 6 meses y más de un año [7], generando escasez de leña seca en inviernos. 
 
-Este proyecto se enfoca en Temuco y Padre Las Casas (región de La Araucanía), donde la combustión residencial de leña genera el 91 % de las emisiones de MP₂,₅ [3]. Otro problema con esta zona, son las características climáticas, que enlentecen el secado natural. Para esto, se modela como un problema de **transferencia de masa**, de difusión de agua dentro de la madera con una difusividad efectiva, acoplada a la evaporación por convección a través de la curva de equilibrio madera-aire. Este problema se vincula con la sustentabilidad  con la calidad del aire, la salud de la población y el uso eficiente de un recurso forestal limitado.
+Este proyecto se enfoca en Temuco y Padre Las Casas (región de La Araucanía), donde la combustión residencial de leña genera el 91 % de las emisiones de MP₂,₅ [8]. Otro problema con esta zona, son las características climáticas, que enlentecen el secado natural. Para esto, se modela como un problema de **transferencia de masa**, de difusión de agua dentro de la madera con una difusividad efectiva, acoplada a la evaporación por convección a través de la curva de equilibrio madera-aire. Este problema se vincula con la sustentabilidad  con la calidad del aire, la salud de la población y el uso eficiente de un recurso forestal limitado.
 
 
 ---
@@ -35,7 +35,7 @@ Este proyecto se enfoca en Temuco y Padre Las Casas (región de La Araucanía), 
 
 Se considera una pieza de leña de *E. nitens* de espesor 2L, que se seca sobre una rejilla, expuesta al aire ambiente por ambas caras. Se presentan dos resistencias en serie para el agua:
 
-- **Interna:**  difusión del agua desde el centro hasta la superficie de la pieza. Se considera las características fibrosas de la madera. Debido a esto, y la combinación de difusión en poros , se representa con una **difusividad efectiva** $D_{\text{eff}}$ [9, 10].
+- **Interna:**  difusión del agua desde el centro hasta la superficie de la pieza. Se consideran las características fibrosas de la madera. Debido a esto, y a la combinación de difusión en poros, se representa con una **difusividad efectiva** $D_{\text{eff}}$ [9, 10].
 - **Externa:** convección del vapor de agua de la interfase de la madera-aire hacia el aire, que depende de la temperatura, humedad relativa y velocidad del viento. 
 
 La variable del modelo es la humedad en base seca, $X$ [kg agua / kg madera seca].
@@ -99,6 +99,15 @@ con los coeficientes (con $T$ en °C):
 - $K_1 = 6{,}27 - 9{,}38\times10^{-3}T - 3{,}03\times10^{-4}T^2$
 - $K_2 = 1{,}91 + 0{,}0407T - 2{,}93\times10^{-4}T^2$
 
+Si $X_s \geq X_{\text{fsp}}$ (evaluando la isoterma en $\varphi = 1$), existe agua libre en la superficie y $\varphi_i = 1$; para $X_s < X_{\text{fsp}}$, se invierte la isoterma para obtener $\varphi_i$.
+
+**Coeficiente convectivo $k_\rho$.** Se calcula con la correlación de Sherwood para placa plana en flujo laminar ($\text{Re} < 5\times10^5$) [11]:
+
+$$
+\text{Sh} = 0{,}664\,\text{Re}^{1/2}\,\text{Sc}^{1/3}, \qquad k_\rho = \frac{\text{Sh}\,\mathcal{D}_{AB}}{L_c}, \qquad \text{Re} = \frac{v_\infty L_c}{\nu}, \qquad \text{Sc} = \frac{\nu}{\mathcal{D}_{AB}}
+$$
+
+donde, con $T$ en °C, la viscosidad cinemática del aire es $\nu = 1{,}32\times10^{-5} + 9\times10^{-8}\,T$ [m²/s] y la difusividad del vapor de agua en el aire es $\mathcal{D}_{AB} = 2{,}6\times10^{-5}\left(\frac{T+273{,}15}{298{,}15}\right)^{1{,}75}$ [m²/s].
 
 **Dependencia de $D_{\text{eff}}$ con la temperatura** :
 
@@ -110,17 +119,17 @@ $$
 
 | Parámetro | Variable en el código | Valor | Unidad | Fuente |
 |---|---|---|---|---|
-| Semiespesor | `L` | 0,05 | m | Pieza de 10 cm, bajo el máximo de 12 cm de la NCh 2907 [13] |
-| Largo en dirección del viento | `Lc` | 0,30 | m | [14] |
-| Densidad básica | `rho_s` | 469 | kg/m³ | Omonte et al. [7] |
-| Humedad inicial | `X0` | 1,30 | kg/kg | Omonte et al. [7] |
-| Difusividad efectiva de referencia | `D` | 1,3 × 10⁻¹⁰ | m²/s | Bajo el rango de Montero et al. [12], por menor temperatura |
-| Energía de activación | `Ea` (en `difusividad_T`) | 25 | kJ/mol | Ajustada a Montero et al. [12] |
+| Semiespesor | `L` | 0,05 | m | Pieza de 10 cm, bajo el máximo de 12 cm de la NCh 2907 [12] |
+| Largo en dirección del viento | `Lc` | 0,30 | m | [13] |
+| Densidad básica | `rho_s` | 469 | kg/m³ | Omonte et al. [6] |
+| Humedad inicial | `X0` | 1,30 | kg/kg | Omonte et al. [6] |
+| Difusividad efectiva de referencia | `D` | 1,3 × 10⁻¹⁰ | m²/s | Bajo el rango de Montero et al. [14], por menor temperatura |
+| Energía de activación | `Ea` (en `difusividad_T`) | 25 | kJ/mol | Ajustada a Montero et al. [14] |
 | Difusividad térmica de la madera | `alpha_madera` | 1,3 × 10⁻⁷ | m²/s | Glass & Zelinka [10] |
 | Temperatura del aire | `T` | 16,2 | °C | Estación Temuco, febrero 2021 [15] |
 | Humedad relativa del aire | `phi` | 0,72 | – | Estación Temuco, febrero 2021 [15] |
-| Velocidad del viento | `v` | 2,0 | m/s | Supuesto; igual a Montero et al. [12] |
-| Humedad objetivo (legal) | `X_legal` | 0,25 | kg/kg | Ley 21.499 y NCh 2907, base seca [5, 6] |
+| Velocidad del viento | `v` | 2,0 | m/s | Supuesto; igual a Montero et al. [14] |
+| Humedad objetivo (legal) | `X_legal` | 0,25 | kg/kg | Ley 21.499 y NCh 2907, base seca [4, 5] |
 
 **Valores calculados por el código:** $X_{\text{eq}} = 0{,}138$; $X_{\text{fsp}} = 0{,}290$; $k_\rho = 0{,}0093$ m/s; Re = 40 933; Sc = 0,59.
 
@@ -131,7 +140,7 @@ $$
 de convección:
 
 $$
-\text{Bi}_m = \frac{\text{resistencia interna}}{\text{resistencia externa}} \approx 401
+\text{Bi}_m = \frac{\text{resistencia interna}}{\text{resistencia externa}} = \frac{k_\rho\,L}{\rho_s\,D_{\text{eff}}}\,\frac{\mathrm{d}\rho_{v,i}}{\mathrm{d}X} \approx 401
 $$
 
 Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina ampliamente sobre la convección externa, por lo que la superficie se seca rápidamente y la velocidad global del proceso queda controlada por la difusión interna.
@@ -142,7 +151,7 @@ Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina 
 
 ![Esquema del sistema](figuras/00_esquema.png)
 
-*Figura 1. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($T_\infty$, $\varphi_\infty$, $v_\infty$).
+*Figura 1. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($T_\infty$, $\varphi_\infty$, $v_\infty$).*
 
 ---
 
@@ -150,16 +159,28 @@ Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina 
 
 ### 4.1 Elección del método
 
-La ecuación gobernante mencionada previamente (ver [sección 2.3](#23-ecuación-gobernante)), con las condiciones mencionadas constituyen un problema de valores iniciales y de contorno 1-D transiente con una condición de borde superficial no lineal. Para resolverlo en Python, se implemento el método de  **diferencias finitas explícitas FTCS** (*Forward Time, Centered Space*), vistas en el Módulo 4 del MOOC del curso. Este metodo es adecuado ya que:
+La ecuación gobernante mencionada previamente (ver [sección 2.3](#23-ecuación-gobernante)), con las condiciones mencionadas constituyen un problema de valores iniciales y de contorno 1-D transiente con una condición de borde superficial no lineal. Para resolverlo en Python, se implemento el método explícito  **diferencias finitas explícitas FTCS** (*Forward Time, Centered Space*), vistas en el Módulo 4 del MOOC del curso. 
 
-- La ecuación es de difusión en una dimensión, el caso en que FTCS es más simple.
-
-- El proceso es lento comparado con Δt, y por el costo de N = 20 nodos, bastan con el orden limite.
+Al ser un método explícito, se actualiza por separado el nodo de la superficie en cada paso del tiempo, facilitando la solucion de la condición de borde no lineal (ver [sección 4.3](#43-condición-de-borde-no-lineal-en-la-superficie)).
 
 
 ### 4.2 Discretización
 
-El dominio espacial $0 \le x \le L_{\text{sim}}$ se divide en $N$ nodos igualmente espaciados con paso $\Delta x = L_{\text{sim}}/(N-1)$, donde $L_{\text{sim}} = L$ para secado simétrico por dos caras sobre rejilla y $L_{\text{sim}} = 2L$ para secado por una sola cara sobre suelo impermeable. Para los nodos interiores ($1 \le i \le N-2$) se discretiza la segunda derivada espacial de forma centrada, mientras que en el centro ($i = 0$) se aplica la condición de simetría mediante el nodo espejo $X_{-1} = X_1$. Esto permite expresar el avance temporal en forma matricial:
+El dominio espacial $0 \le x \le L_{\text{sim}}$ se divide en $N$ nodos igualmente espaciados con paso $\Delta x = L_{\text{sim}}/(N-1)$, donde $L_{\text{sim}} = L$ para secado simétrico por dos caras sobre rejilla y $L_{\text{sim}} = 2L$ para secado por una sola cara sobre suelo impermeable. Para los nodos interiores ($1 \le i \le N-2$) se discretiza la segunda derivada espacial de forma centrada, mientras que en el centro ($i = 0$) se aplica la condición de simetría mediante el nodo espejo $X_{-1} = X_1$.  Con $\text{Fo}_c = D_{\text{eff}}\Delta t/\Delta x^2$:
+
+- **Nodos interiores** ($1 \le i \le N-2$):
+
+$$
+X_i^{j+1} = X_i^j + \text{Fo}_c\left(X_{i+1}^j - 2X_i^j + X_{i-1}^j\right)
+$$
+
+- **Centro** ($i = 0$):
+
+$$
+X_0^{j+1} = X_0^j + 2\,\text{Fo}_c\left(X_1^j - X_0^j\right)
+$$
+
+Esto permite expresar el avance temporal en forma matricial:
 
 $$
 \mathbf{X}^{j+1} = \mathbf{X}^j + \Delta t\,(\mathbf{A}\,\mathbf{X}^j)
@@ -168,7 +189,6 @@ $$
 donde $\mathbf{A}$ es una matriz tridiagonal de $N \times N$ con coeficientes $D_{\text{eff}}/\Delta x^2$, con la primera fila modificada por el nodo espejo y la última fila igual a cero (función `construir_matriz_A`).
 
 
-  Como $\rho_{v,i}$ depende de $X_s$ a través de la isoterma, la ecuación es no lineal y se resuelve en cada paso con el método de Brent (`scipy.optimize.brentq`).
 
 
 
