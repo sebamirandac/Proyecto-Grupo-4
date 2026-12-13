@@ -152,7 +152,7 @@ Como $\text{Bi}_m \gg 1$, la resistencia interna por difusión dentro de la made
 
 ![Esquema del sistema](figuras/00_esquema.png)
 
-*Figura 0. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($T_\infty$, $\varphi_\infty$, $v_\infty$).*
+*Figura 0. Pieza de leña modelada como placa de espesor 2L sobre una rejilla, con ambas caras expuestas al aire ($`T_\infty`$, $`\varphi_\infty`$, $`v_\infty`$).*
 
 ---
 
