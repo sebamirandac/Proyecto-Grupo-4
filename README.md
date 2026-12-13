@@ -373,17 +373,17 @@ responsabilidad de lo entregado.
 
 [2] Corporación de Desarrollo Tecnológico (CDT) y Ministerio del Medio Ambiente (MMA). (2015). *Medición del consumo nacional de leña y otros combustibles sólidos derivados de la madera*. https://calefaccionsustentable.mma.gob.cl/wp-content/uploads/2017/09/Medicion-del-consumo-nacional-de-lena-y-otros-combustibles-solidos-derivados-de-la-madera.pdf
 
-[3] Ministerio del Medio Ambiente (MMA). (2025). *Decreto Supremo N° 8 de 2023: Plan de Descontaminación Atmosférica por MP2,5 y MP10 para las comunas de Temuco y Padre Las Casas*. https://ppda.mma.gob.cl/araucania/pda-para-las-comunas-de-temuco-y-padre-las-casas/
+[3] Ministerio del Medio Ambiente (MMA). (2014). *Norma de emisión para material particulado, para los artefactos que combustionen o puedan combustionar leña y pellet de madera* (D.S. N° 39). https://normasaire.mma.gob.cl/nambientales/normas-de-emision/norma-de-emision-para-material-particulado-para-los-artefactos-que-combustionen-o-puedan-combustionar-lena-y-pellet-de-madera/
 
-[4] Ministerio del Medio Ambiente (MMA). (2014). *Norma de emisión para material particulado, para los artefactos que combustionen o puedan combustionar leña y pellet de madera* (D.S. N° 39). https://normasaire.mma.gob.cl/nambientales/normas-de-emision/norma-de-emision-para-material-particulado-para-los-artefactos-que-combustionen-o-puedan-combustionar-lena-y-pellet-de-madera/
+[4] Biblioteca del Congreso Nacional de Chile (BCN). (2022). *Ley N° 21.499: Regula los biocombustibles sólidos*. https://www.bcn.cl/leychile/navegar?i=1183783
 
-[5] Biblioteca del Congreso Nacional de Chile (BCN). (2022). *Ley N° 21.499: Regula los biocombustibles sólidos*. https://www.bcn.cl/leychile/navegar?i=1183783
+[5] Ministerio de Energía. (s.f.). *Ley de Biocombustibles Sólidos: preguntas frecuentes*. https://energia.gob.cl/ley-de-biocombustibles-solidos/preguntas-frecuentes
 
-[6] Ministerio de Energía. (s.f.). *Ley de Biocombustibles Sólidos: preguntas frecuentes*. https://energia.gob.cl/ley-de-biocombustibles-solidos/preguntas-frecuentes
+[6] Omonte, M., Sáez-Carrillo, K., Ananías, R. A., & Valenzuela-Hurtado, L. (2019). Variación del contenido de humedad verde y de la densidad básica de la madera en árboles de *Eucalyptus nitens* con dimensiones aserrables. *Maderas. Ciencia y Tecnología*, 21(3), 413–424. https://doi.org/10.4067/S0718-221X2019005000313
 
-[7] Omonte, M., Sáez-Carrillo, K., Ananías, R. A., & Valenzuela-Hurtado, L. (2019). Variación del contenido de humedad verde y de la densidad básica de la madera en árboles de *Eucalyptus nitens* con dimensiones aserrables. *Maderas. Ciencia y Tecnología*, 21(3), 413–424. https://doi.org/10.4067/S0718-221X2019005000313
+[7] Ministerio de Energía. (2014). *Guía práctica para el buen uso de la leña: Leña seca, leña eficiente*. https://www.energia.gob.cl/sites/default/files/guia_buen_uso_de_la_lena_web.pdf
 
-[8] Ministerio de Energía. (2014). *Guía práctica para el buen uso de la leña: Leña seca, leña eficiente*. https://www.energia.gob.cl/sites/default/files/guia_buen_uso_de_la_lena_web.pdf
+[8] Ministerio del Medio Ambiente (MMA). (2025). *Decreto Supremo N° 8 de 2023: Plan de Descontaminación Atmosférica por MP2,5 y MP10 para las comunas de Temuco y Padre Las Casas*. https://ppda.mma.gob.cl/araucania/pda-para-las-comunas-de-temuco-y-padre-las-casas/
 
 [9] da Silva, W. P., Silva, C. M. D. P. S., Rodrigues, A. F., & de Figueirêdo, R. M. F. (2015). One-dimensional numerical solution of the diffusion equation to describe wood drying: Comparison with two- and three-dimensional solutions. *Journal of Wood Science*, 61(4), 364–371. https://link.springer.com/article/10.1007/s10086-015-1479-6
 
@@ -391,11 +391,11 @@ responsabilidad de lo entregado.
 
 [11] Incropera, F. P., DeWitt, D. P., Bergman, T. L., & Lavine, A. S. (2007). *Fundamentals of heat and mass transfer* (6.ª ed.). John Wiley & Sons.
 
-[12] Montero, C., Rozas, C., & Picarte, C. (2020). Simulación del secado en madera de *Eucalyptus nitens* usando modelos de difusión bajo condiciones unidimensionales e isotérmicas. *Scientia Forestalis*, 48(126), e2957. https://www.ipef.br/publicacoes/scientia/nr126/2318-1222-scifor-48-126-e2957.pdf
+[12] Servicio Nacional del Consumidor (SERNAC). (2014). *Recomendaciones de compra responsable de leña y Norma Chilena NCh 2907:2005*. Gobierno de Chile.
 
-[13] Servicio Nacional del Consumidor (SERNAC). (2014). *Recomendaciones de compra responsable de leña y Norma Chilena NCh 2907:2005*. Gobierno de Chile.
+[13] Triana, M. A. (2001). Factor de conversión de unidades 'estéreo' a m³ para cuantificar volúmenes de leña. Un estudio de caso en el sur de Chile. *Colombia Forestal*, 7(14), 25–32. https://revistas.udistrital.edu.co/index.php/colfor/article/view/3206/4685
 
-[14] Triana, M. A. (2001). Factor de conversión de unidades 'estéreo' a m³ para cuantificar volúmenes de leña. Un estudio de caso en el sur de Chile. *Colombia Forestal*, 7(14), 25–32. https://revistas.udistrital.edu.co/index.php/colfor/article/view/3206/4685
+[14] Montero, C., Rozas, C., & Picarte, C. (2020). Simulación del secado en madera de *Eucalyptus nitens* usando modelos de difusión bajo condiciones unidimensionales e isotérmicas. *Scientia Forestalis*, 48(126), e2957. https://www.ipef.br/publicacoes/scientia/nr126/2318-1222-scifor-48-126-e2957.pdf
 
 [15] Tutiempo.net. (2021). *Datos climáticos históricos: Estación meteorológica Temuco (SCTC / 857430), febrero y junio de 2021*. https://www.tutiempo.net/clima/ws-857430.html
 
