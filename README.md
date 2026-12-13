@@ -35,7 +35,7 @@ Este proyecto se enfoca en Temuco y Padre Las Casas (región de La Araucanía), 
 
 Se considera una pieza de leña de *E. nitens* de espesor 2L, que se seca sobre una rejilla, expuesta al aire ambiente por ambas caras. Se presentan dos resistencias en serie para el agua:
 
-- **Interna:**  difusión del agua desde el centro hasta la superficie de la pieza. Se consideran las características fibrosas de la madera. Debido a esto, y a la combinación de difusión en poros, se representa con una **difusividad efectiva** $D_{\text{eff}}$ [9, 10].
+- **Interna:**  difusión del agua desde el centro hasta la superficie de la pieza. Se consideran las características fibrosas de la madera. Debido a esto, y a la combinación de difusión en poros, se representa con una **difusividad efectiva** $D_{\text{eff}}$ [8, 9].
 - **Externa:** convección del vapor de agua de la interfase de la madera-aire hacia el aire, que depende de la temperatura, humedad relativa y velocidad del viento. 
 
 La variable del modelo es la humedad en base seca, $X$ [kg agua / kg madera seca].
@@ -144,7 +144,7 @@ $$
 \text{Bi}_m = \frac{\text{resistencia interna}}{\text{resistencia externa}} = \frac{k_\rho\,L}{\rho_s\,D_{\text{eff}}}\,\frac{\mathrm{d}\rho_{v,i}}{\mathrm{d}X} \approx 401
 $$
 
-Como Bim ≫ 1, la resistencia interna por difusión dentro de la madera domina ampliamente sobre la convección externa, por lo que la superficie se seca rápidamente y la velocidad global del proceso queda controlada por la difusión interna.
+Como $\text{Bi}_m \gg 1$, la resistencia interna por difusión dentro de la madera domina ampliamente sobre la convección externa, por lo que la superficie se seca rápidamente y la velocidad global del proceso queda controlada por la difusión interna.
 
 ---
 
@@ -347,7 +347,7 @@ Las figuras se encuentran en la carpeta [figuras/](figuras/).
 
 ![Emisiones](figuras/07_emisiones_MP.png)
 
-La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. El resultado no cambia desde N = 20 nodos, y la solución coincide con la analítica. En la Figura 4, el caso base de una pieza de 10 cm sobre una rejilla alcanza el 25 % en 193,1 días (6,3 meses aproximadamente), lo que calza con el rango reportado por el Ministerio de Energía [6]. La superficie baja rápidamente hacia $X_{\text{eq}}$, mientras el centro sigue húmedo por meses, confirmando que el proceso está controlado por la difusión interna. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. En la Figura 6, se muestra que el tiempo de secado escala con $L^2/D_{\text{eff}}$: dejar la leña en el suelo lo cuadruplica (770,5 días), el invierno alarga el secado a 345,6 días, un secador pasivo logra que la leña se seque en 82,9 días y partir las piezas de leña a 6 cm lo baja a 69,9 días. Por último, la Figura 7 muestra que quemar leña seca al 25 % en vez de húmeda al 60 % reduce el consumo de 4229 a 3146 kg/año y disminuye entre 61 % y 67 % las emisiones anuales de MP₂,₅. Por esto, el uso de rejilla, piezas delgadas y secadores pasivos son medidas útiles y positivas para mejorar la calidad del aire en el sur.
+La curva de equilibrio (Figura 1) muestra que en Temuco en verano la leña puede secarse hasta $X_{\text{eq}} = 13{,}8\ \%$, bajo el límite legal, mientras que en invierno el equilibrio sube a 19,4 %. Las Figuras 2 y 3 validan el código. El resultado no cambia desde N = 20 nodos, y la solución coincide con la analítica. En la Figura 4, el caso base de una pieza de 10 cm sobre una rejilla alcanza el 25 % en 193,1 días (6,4 meses aproximadamente), lo que calza con el rango reportado por el Ministerio de Energía [6]. La superficie baja rápidamente hacia $X_{\text{eq}}$, mientras el centro sigue húmedo por meses, confirmando que el proceso está controlado por la difusión interna. En la Figura 5, también se verifica el balance de masa con un error de 1,24 %. En la Figura 6, se muestra que el tiempo de secado escala con $L^2/D_{\text{eff}}$: dejar la leña en el suelo lo cuadruplica (770,5 días), el invierno alarga el secado a 345,6 días, un secador pasivo logra que la leña se seque en 82,9 días y partir las piezas de leña a 6 cm lo baja a 69,9 días. Por último, la Figura 7 muestra que quemar leña seca al 25 % en vez de húmeda al 60 % reduce el consumo de 4229 a 3146 kg/año [15] y disminuye entre 61 % y 67 % las emisiones anuales de MP₂,₅. Por esto, el uso de rejilla, piezas delgadas y secadores pasivos son medidas útiles y positivas para mejorar la calidad del aire en el sur.
 
 ---
 ## 8. Limitaciones
@@ -364,7 +364,7 @@ Como extensiones futuras se propone incorporar una difusividad dependiente de hu
 
 ## 9. Declaración de uso de IA
 
-Durante la elaboración de este proyecto se utilizaron herramientas de inteligencia artificial como Claude para apoyo en la redacción de código para el esquema físico (a partir de un bosquejo hecho a mano), y Antigravity en la estructuración de comentarios del notebook de Python, en la verificación del formato bibliográfico y en la revisión de claridad de redacción. Toda la redacción, formulación física, selección de parámetros, ejecución numérica, validación y análisis de resultados fue hecha, revisada, comprendida y verificada por las y los integrantes del grupo, quienes asumen total responsabilidad de lo entregado.
+Durante la elaboración de este proyecto se utilizaron herramientas de inteligencia artificial como Claude para apoyo en la redacción de código para el esquema físico (a partir de un bosquejo hecho a mano), y Antigravity en la estructuración de comentarios del notebook de Python, en la verificación del formato bibliográfico y en la revisión de claridad de redacción. Además, se utilizó Claude como apoyo en el uso de comandos y formato de Markdown, y en la revisión del README. Toda la redacción, formulación física, selección de parámetros, ejecución numérica, validación y análisis de resultados fue hecha, revisada, comprendida y verificada por las y los integrantes del grupo, quienes asumen total responsabilidad de lo entregado.
 
 ---
 
